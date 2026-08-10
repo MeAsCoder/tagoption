@@ -1,0 +1,187 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-call: var(--call);
+  --color-put: var(--put);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-trade-bg: var(--trade-bg);
+  --color-trade-panel: var(--trade-panel);
+  --color-trade-border: var(--trade-border);
+  --color-trade-text: var(--trade-text);
+  --color-trade-muted: var(--trade-muted);
+  --color-trade-active: var(--trade-active);
+  --color-trade-input: var(--trade-input);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Deep navy/teal trading aesthetic */
+  --background: oklch(0.16 0.03 240);
+  --foreground: oklch(0.97 0.01 240);
+  --surface: oklch(0.20 0.035 240);
+  --surface-2: oklch(0.24 0.04 240);
+  --card: oklch(0.20 0.035 240);
+  --card-foreground: oklch(0.97 0.01 240);
+  --popover: oklch(0.22 0.04 240);
+  --popover-foreground: oklch(0.97 0.01 240);
+
+  /* Vibrant cyan/teal primary */
+  --primary: oklch(0.78 0.16 195);
+  --primary-foreground: oklch(0.15 0.03 240);
+
+  --secondary: oklch(0.28 0.04 240);
+  --secondary-foreground: oklch(0.97 0.01 240);
+
+  --muted: oklch(0.26 0.035 240);
+  --muted-foreground: oklch(0.70 0.02 240);
+
+  --accent: oklch(0.78 0.16 195);
+  --accent-foreground: oklch(0.15 0.03 240);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 0);
+
+  --success: oklch(0.72 0.18 150);
+  --success-foreground: oklch(0.15 0.03 240);
+
+  --warning: oklch(0.80 0.16 80);
+  --warning-foreground: oklch(0.15 0.03 240);
+
+  --call: oklch(0.72 0.18 150);
+  --put: oklch(0.65 0.22 25);
+
+  --border: oklch(0.30 0.03 240);
+  --input: oklch(0.26 0.035 240);
+  --ring: oklch(0.78 0.16 195);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.20 0.04 240) 0%, oklch(0.24 0.06 220) 50%, oklch(0.22 0.10 195) 100%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.78 0.16 195), oklch(0.70 0.18 175));
+  --gradient-card: linear-gradient(180deg, oklch(0.22 0.04 240), oklch(0.18 0.03 240));
+  --shadow-glow: 0 0 60px -10px oklch(0.78 0.16 195 / 0.4);
+  --shadow-card: 0 8px 32px -8px oklch(0 0 0 / 0.4);
+
+  /* Trade App Theme Variables (Default Dark) */
+  --trade-bg: #0e1015;
+  --trade-panel: #141722;
+  --trade-border: rgba(255, 255, 255, 0.05);
+  --trade-text: #ffffff;
+  --trade-muted: #94a3b8;
+  --trade-active: rgba(255, 255, 255, 0.05);
+  --trade-input: #0e1015;
+}
+
+.light {
+  --background: oklch(0.98 0.01 240);
+  --foreground: oklch(0.16 0.03 240);
+  --surface: oklch(0.96 0.01 240);
+  --surface-2: oklch(0.94 0.01 240);
+  
+  --trade-bg: #f8fafc;
+  --trade-panel: #ffffff;
+  --trade-border: rgba(0, 0, 0, 0.08);
+  --trade-text: #0f172a;
+  --trade-muted: #64748b;
+  --trade-active: rgba(0, 0, 0, 0.05);
+  --trade-input: #f1f5f9;
+}
+
+.dark {
+  --background: oklch(0.16 0.03 240);
+  --foreground: oklch(0.97 0.01 240);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
+  body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-gradient-primary { background: var(--gradient-primary); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .text-balance { text-wrap: balance; }
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(0.30 0.03 240 / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.30 0.03 240 / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.78 0.16 195 / 0.5); }
+  50% { box-shadow: 0 0 0 12px oklch(0.78 0.16 195 / 0); }
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 25s linear infinite; }
+
+/* ── Mobile chart compression ── */
+[data-mobile-chart] {
+  --chart-h: 260px;
+}
+/* Short screens (e.g. iPhone SE, older small Androids ~667px tall) */
+@media (max-height: 740px) and (max-width: 1023px) {
+  [data-mobile-chart] {
+    --chart-h: 190px;
+  }
+}
+/* Very short screens (e.g. iPhone 12 mini ~693px, old 5" Androids) */
+@media (max-height: 680px) and (max-width: 1023px) {
+  [data-mobile-chart] {
+    --chart-h: 150px;
+  }
+}
+@media (min-width: 1024px) {
+  [data-mobile-chart] {
+    --chart-h: 100%;
+    flex: 1;
+    max-height: none !important;
+    height: 100% !important;
+  }
+}

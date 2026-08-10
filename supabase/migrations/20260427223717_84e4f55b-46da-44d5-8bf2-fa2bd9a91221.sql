@@ -1,0 +1,1 @@
+ALTER VIEW public.leaderboard_weekly SET (security_invoker = true);
